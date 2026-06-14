@@ -1,0 +1,202 @@
+; ESCANFBL.INF  -- Windows Still Image Setup File
+; Copyright (c) 1997 Microsoft Corporation
+; Manufacturer: SEIKO EPSON Corp.
+
+[Version]
+LayoutFile=Layout.inf, Layout1.inf, Layout2.inf
+Signature="$CHICAGO$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider=%Mfg%
+;CatalogFile=epfbl.cat
+DriverVer=16/21/2000,2.0.1.0
+
+[ControlFlags]
+ExcludeFromSelect=*
+
+[DestinationDirs]
+DefaultDestDir=11								; LDID_SYS
+USB.Scan.CopySys32Files=10,system32\drivers		; LDID_WIN\system32\drivers
+
+DS.Files=10,TWAIN_32\EPFBL						; LDID_WIN\TWAIN_32\EPFBL
+PER610.Color.Files=23							; LDID_SYS\COLOR
+PER640.Color.Files=23							; LDID_SYS\COLOR
+INF.File=17										; LDID_INF
+
+[Manufacturer]
+%Mfg%=Models
+
+[Models]
+; List of Support Scanners
+%PER610.DeviceDesc%  = USB.PER610,USB\VID_04B8&PID_0103
+%PER640.DeviceDesc%  = USB.PER640,USB\VID_04B8&PID_010C
+
+[USB.PER610]
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x0001
+Capabilities=3
+Events=PER610.Events
+DeviceData=PER610.DeviceData
+AddReg=Scanner.AddReg,USB.Driver.AddReg,USB.IF.AddReg,SupportInfo.AddReg
+CopyFiles=INF.File,ESCAN.Files,CPL.Files,DS.Files,PER610.Color.Files,ESCAN.USD.Files,USB.Scan.CopySys32Files
+ICMProfiles=GT6600R.ICM
+PropertyPages="epfblcpl.dll,EnumStiPropPages"
+VendorSetup="epfblcpl.dll,SetupSupport"
+UninstallSection=PER610.Uninstall
+
+[USB.PER610.NT]
+Include=sti.inf
+Needs=STI.USBSection
+
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x0001
+Capabilities=3
+Events=PER610.Events
+DeviceData=PER610.DeviceData
+AddReg=Scanner.AddReg,USB.IF.AddReg,SupportInfo.AddReg
+CopyFiles=ESCAN.Files,CPL.Files,DS.Files,PER610.Color.Files,ESCAN.USD.Files
+ICMProfiles=GT6600R.ICM
+PropertyPages="epfblcpl.dll,EnumStiPropPages"
+VendorSetup="epfblcpl.dll,SetupSupport"
+UninstallSection=PER610.Uninstall
+
+[USB.PER610.NT.Services]
+Include=sti.inf
+Needs=STI.USBSection.Services
+
+[PER610.DeviceData]
+TwainDS=%DSName%
+Model=%PER610.DeviceDesc%
+
+[PER610.Events]
+ScanButton=%ScanButton%,{7D245E24-56C0-11d1-BED9-00AA002F3325},*
+
+[PER610.Uninstall]
+Delfiles = DS.Files,CPL.Files,PER610.Color.Files
+
+[USB.PER640]
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x0001
+Capabilities=3
+Events=PER640.Events
+DeviceData=PER640.DeviceData
+AddReg=Scanner.AddReg,USB.Driver.AddReg,USB.IF.AddReg,SupportInfo.AddReg
+CopyFiles=INF.File,ESCAN.Files,CPL.Files,DS.Files,PER640.Color.Files,ESCAN.USD.Files,USB.Scan.CopySys32Files
+ICMProfiles=PER640_R.ICM
+PropertyPages="epfblcpl.dll,EnumStiPropPages"
+VendorSetup="epfblcpl.dll,SetupSupport"
+UninstallSection=PER640.Uninstall
+
+[USB.PER640.NT]
+Include=sti.inf
+Needs=STI.USBSection
+
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=0x0001
+Capabilities=3
+Events=PER640.Events
+DeviceData=PER640.DeviceData
+AddReg=Scanner.AddReg,USB.IF.AddReg,SupportInfo.AddReg
+CopyFiles=ESCAN.Files,CPL.Files,DS.Files,PER640.Color.Files,ESCAN.USD.Files
+ICMProfiles=PER640_R.ICM
+PropertyPages="epfblcpl.dll,EnumStiPropPages"
+VendorSetup="epfblcpl.dll,SetupSupport"
+UninstallSection=PER640.Uninstall
+
+[USB.PER640.NT.Services]
+Include=sti.inf
+Needs=STI.USBSection.Services
+
+[PER640.DeviceData]
+TwainDS=%DSName%
+Model=%PER640.DeviceDesc%
+
+[PER640.Events]
+ScanButton=%ScanButton%,{7D245E24-56C0-11d1-BED9-00AA002F3325},%ScanApp%
+ScanButton2=%ScanButton2%,{21538DC0-B49F-11d3-B981-00104B130C19},%ScanApp%
+ScanButton3=%ScanButton3%,{21538DC1-B49F-11d3-B981-00104B130C19},%ScanApp%
+
+[PER640.Uninstall]
+Delfiles = DS.Files,CPL.Files,PER640.Color.Files
+
+; Default Registry Section. DO NOT EDIT
+[Scanner.AddReg]
+HKR,,DevLoader,,*NTKERN
+HKR,,USDClass,,"{4E470040-B4E9-11D0-8BC4-00AA0059897B}"
+HKCR,CLSID\{4E470040-B4E9-11D0-8BC4-00AA0059897B},,,"EPSON USD"
+HKCR,CLSID\{4E470040-B4E9-11D0-8BC4-00AA0059897B}\InProcServer32,,,%11%\essiscsi.dll
+HKCR,CLSID\{4E470040-B4E9-11D0-8BC4-00AA0059897B}\InProcServer32,ThreadingModel,,"Apartment"
+HKLM,System\CurrentControlSet\Services\Class\EpsonScanner,NoUseClass,,1
+
+[USB.Driver.AddReg]
+HKR,,NTMPDriver,,"usbscan.sys"
+
+[USB.IF.AddReg]
+HKR,,HardwareConfig,1,4
+
+[SupportInfo.AddReg]
+HKLM,%RegSection%,"Supported",,%SupportScan%
+
+[USB.Scan.CopySys32Files]
+usbscan.sys,,,32
+
+[ESCAN.USD.Files]
+essiscsi.dll,,,32
+
+; EPSON Specific copy files
+[ESCAN.Files]
+icmrt20a.dll,,,32
+epcomdd.dll,,,32
+
+[CPL.Files]
+epfblcpl.dll
+
+[DS.Files]
+pmdd32fl.dll
+estwn32l.ds
+esd1ui.dll
+estwn32l.hlp
+estwn32l.cnt
+
+[PER610.Color.Files]
+gt6600r.icm
+
+[PER640.Color.Files]
+per640_r.icm
+
+[INF.File]
+escanfbl.inf
+
+[SourceDisksNames]
+1006=%DiskName%,"escanfbl.cab",,
+
+[SourceDisksFiles]
+essiscsi.dll=1006
+epfblcpl.dll=1006
+icmrt20a.dll=1006
+epcomdd.dll=1006
+pmdd32fl.dll=1006
+estwn32l.ds=1006
+estwn32l.hlp=1006
+estwn32l.cnt=1006
+esd1ui.dll=1006
+gt6600r.icm=1006
+per640_r.icm=1006
+escanfbl.inf=1006
+
+[Strings]
+Mfg="EPSON"
+PER610.DeviceDesc   = "EPSON Perfection610"
+PER640.DeviceDesc   = "EPSON Perfection640"
+ScanButton = "Start Button"
+ScanButton2 = "Copy Button"
+ScanButton3 = "Scan Button"
+DSName="EPSON TWAIN L"
+SupportScan = "EPSON Perfection610,EPSON Perfection640"
+RegSection = "SOFTWARE\EPSON\EPSON TWAIN L"
+ScanApp = "SMART PANEL for Scanner"
+DiskName = "EPSON Scanners Driver Disk"
